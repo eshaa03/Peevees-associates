@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Completed Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-xl bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="relative bg-green-50 px-6 py-4 border-b border-green-100">
+      <a href="javascript:history.back()" class="absolute top-4 left-6 text-green-600 hover:text-green-800 font-medium flex items-center transition-colors">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back
+      </a>
+      <h2 class="text-2xl font-bold text-center text-green-700 mt-2">Add Completed Project</h2>
+    </div>
+
+    <div class="p-6">
+      <form method="POST" enctype="multipart/form-data" class="space-y-5">
+        {% csrf_token %}
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Name</label>
+          <input type="text" name="name" required
+            class="w-full px-4 py-2.5 text-gray-700 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition duration-150"
+            placeholder="Enter project name">
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Place</label>
+          <input type="text" name="place" required
+            class="w-full px-4 py-2.5 text-gray-700 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition duration-150"
+            placeholder="Enter location">
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Description</label>
+          <textarea name="description" rows="4" required
+            class="w-full px-4 py-2.5 text-gray-700 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition duration-150 resize-none"
+            placeholder="Describe the completed work in detail"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Image</label>
+          <input type="file" name="image" accept="image/*"
+            class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+          
+          {% if uploaded_image %}
+          <p class="text-sm text-gray-600 mt-2">
+            Uploaded Image Path: <span class="text-green-600">{{ uploaded_image.url }}</span>
+          </p>
+          <img src="{{ uploaded_image.url }}" alt="Uploaded Image"
+            class="mt-2 rounded-md border w-full max-h-64 object-cover">
+          {% endif %}
+        </div>
+
+        <div class="pt-3">
+          <button type="submit"
+            class="w-full bg-green-600 text-white py-2.5 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition duration-150 font-medium shadow-sm">
+            Submit Completed Work
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

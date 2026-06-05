@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}User List{% endblock %}
+
+{% block userlist_active %}active{% endblock %}
+
+{% block content %}
+<div class="card">
+	<div class="card-header">
+		<h5 class="card-title mb-0">User List</h5>
+	</div>
+	<div class="card-body">
+		<div class="table-responsive">
+			<table class="table table-hover my-0">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Name</th>
+						<th>Address</th>
+						<th>Email</th>
+						<th>Number</th>
+						<th>Age</th>
+						<th>Image</th>
+                        <th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for u in user %}
+					<tr>
+						<td>{{ forloop.counter }}</td>
+						<td>{{ u.name }}</td>
+						<td>{{ u.address }}</td>
+						<td>{{ u.email }}</td>
+						<td>{{ u.number }}</td>
+						<td>{{ u.age }}</td>
+						<td>
+							{% if u.image %}
+								<img src="{{ u.image.url }}" alt="User Image" class="user-avatar-img">
+							{% else %}
+								<span class="text-muted">No Image</span>
+							{% endif %}
+						</td>
+                        <td><a href="/userdlt/{{ u.id }}">Delete</a></td>
+					</tr>
+					{% empty %}
+					<tr>
+						<td colspan="7" class="text-center py-4">No users found.</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}

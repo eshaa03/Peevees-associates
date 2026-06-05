@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Ongoing Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="container mx-auto">
+        <!-- Back Button -->
+        <a href="/add_ongoing_project/" class="inline-block mb-4 text-blue-600 hover:text-blue-800 font-medium">
+            ← Back
+        </a>
+
+        <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">Ongoing Projects</h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {% for project in projects %}
+            <div class="bg-white rounded-lg shadow p-4">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="w-full h-40 object-cover rounded mb-3" alt="{{ project.name }}">
+                {% endif %}
+                <h2 class="text-xl font-semibold text-gray-800">{{ project.name }}</h2>
+                <p class="text-gray-600">{{ project.place }}</p>
+                <p class="text-sm text-gray-500 mt-2">{{ project.description|truncatewords:20 }}</p>
+
+                <!-- Delete Button -->
+                <form method="POST" action="{% url 'projectdlt1' project.id %}" class="mt-3" onsubmit="return confirm('Are you sure you want to delete this project?');">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded text-sm font-medium">
+                        Delete
+                    </button>
+                </form>
+            </div>
+            {% empty %}
+            <p class="text-center col-span-full text-gray-500">No ongoing projects found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

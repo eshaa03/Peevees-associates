@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Completed Projects{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <h1 class="text-center mb-5 text-primary">Completed Project Works</h1>
+
+    <div class="row">
+        {% for assignment in completed_assignments %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-dark border-bottom pb-2">{{ assignment.project.name }}</h5>
+                    <p class="card-text"><i class="fas fa-map-marker-alt text-success me-2"></i><strong>Location:</strong> {{ assignment.project.location }}</p>
+                    <p class="card-text"><i class="fas fa-industry text-success me-2"></i><strong>Sector:</strong> {{ assignment.project.sector }}</p>
+                    <p class="card-text"><i class="fas fa-tools text-success me-2"></i><strong>Type:</strong> {{ assignment.project.project_type }}</p>
+                    <p class="card-text"><i class="fas fa-user text-success me-2"></i><strong>Assigned To:</strong> {{ assignment.worker.name }}</p>
+                    <p class="card-text text-success fw-bold"><i class="fas fa-check-circle me-2"></i>Status: {{ assignment.status }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-muted">No completed projects yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

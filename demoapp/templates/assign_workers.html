@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Assign Workers{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-4 text-primary">Assign Workers to <span class="text-dark">{{ project.name }}</span></h3>
+    <div class="row">
+        {% for worker in workers %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                {% if worker.image %}
+                <img src="{{ worker.image.url }}" class="card-img-top" alt="Worker Image" style="height:200px; object-fit:cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ worker.name }}</h5>
+                    <p class="card-text">Email: {{ worker.email }}<br>Number: {{ worker.number }}</p>
+                    <a href="{% url 'send_message' worker.id project.id %}" class="btn btn-sm btn-success">Send Message</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{% url 'projectsonadmin' %}" class="btn btn-outline-primary mt-3">← Back to Work List</a>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+/* Custom CSS Theme */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  transition: color 0.2s ease-in-out;
+}
+
+.sidebar-link:hover {
+  color: #77ba1c;
+}
+
+.sidebar-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #c6c6c6;
+}
+
+.sidebar-brand {
+  color: #ffffff;
+}
+
+.sidebar-toggle:hover {
+  background-color: #e0f5c7;
+}
+
+.user-avatar-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #101b49;
+}

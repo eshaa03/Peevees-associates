@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user.name }}'s Project List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            color: #2d2d2d;
+            min-height: 100vh;
+            padding-top: 80px; /* Space for the fixed top bar */
+        }
+
+        /* Top Bar with Fixed Position */
+        .top-bar {
+            background-color: #101b49; /* Dark Blue */
+            color: white;
+            padding: 25px 0; /* Increased height */
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: flex-end; /* Aligning to the right */
+            align-items: center;
+            width: calc(100% - 3.6cm); /* Reduces the bar's width to leave 1.8cm padding on both sides */
+            margin: 0 auto;
+            border-bottom: 4px solid #77ba1c; /* Green Line under the bar */
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .back-link {
+            color: #004a8f; /* Blue text */
+            font-weight: 600; /* Make the text bolder */
+            text-decoration: none;
+            margin-right: 20px; /* Right margin */
+            font-size: 18px;
+            background-color: #77ba1c; /* Green background */
+            padding: 8px 15px; /* Add padding to the button */
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: white; /* White text on hover */
+            background-color: #004a8f; /* Blue background on hover */
+            text-decoration: none;
+        }
+
+        /* Page Wrapper */
+        .page-wrapper {
+            padding: 0 1.8cm; /* Add padding to the container to match the top bar's layout */
+            margin: 0 auto;
+        }
+
+        .content-container {
+            background: #fff;
+            padding: 2rem;
+            min-height: 100vh;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 8px; /* Add rounded corners */
+            margin-top: 2rem; /* Space between bar and content */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #004a8f;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #101b49; /* Dark Blue */
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7fa;
+        }
+
+        .text-blue {
+            color: #004a8f;
+        }
+
+        .text-green {
+            color: #77ba1c;
+        }
+
+        .text-red {
+            color: #f44336;
+        }
+
+        .text-gray {
+            color: #757575;
+        }
+
+        .action-links a {
+            margin-right: 10px;
+        }
+
+        /* No image text */
+        .no-image {
+            color: #757575;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar with Back Button -->
+    <div class="top-bar">
+        <a href="javascript:history.back()" class="back-link">Back</a> <!-- Back Button -->
+    </div>
+
+    <!-- Page Wrapper -->
+    <div class="page-wrapper">
+        <div class="content-container">
+            <h1 class="section-title">{{ user.name }}'s Projects</h1>
+
+            <div class="overflow-x-auto bg-white rounded-xl shadow-lg">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Sector</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for project in projects %}
+                        <tr class="border-b hover:bg-gray-50">
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ project.name }}</td>
+                            <td>{{ project.location }}</td>
+                            <td>{{ project.sector }}</td>
+                            <td>{{ project.project_type }}</td>
+                            <td>{{ project.description }}</td>
+                            <td class="action-links">
+                                <a href="/projectdlt/{{ project.id }}" class="text-red-500 hover:text-red-700">Delete</a>
+                                <a href="/projectstatus/{{ project.id }}" class="text-green-500 hover:text-green-700">View Status</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-6 text-gray-500">No projects found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

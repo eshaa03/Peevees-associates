@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Messages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: white;
+            font-family: 'Arial', sans-serif;
+            padding: 30px 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-heading h2 {
+            font-size: 36px;
+            color: #101b49;
+            font-weight: bold;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .message-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .status-text {
+            font-weight: 600;
+        }
+
+        .btn-outline-success {
+            border-radius: 30px;
+        }
+
+        .btn-outline-secondary {
+            border-color: #0a1849;
+            color: #0a1849;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #77ba1c;
+            border-color: #77ba1c;
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 576px) {
+            .page-heading h2 {
+                font-size: 28px;
+            }
+
+            .message-card {
+                padding: 15px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Flash messages (optional if you use Django messages framework) -->
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <h2>Messages for {{ worker.name }}</h2>
+    </div>
+
+    <!-- Messages -->
+    {% if messages_with_status %}
+        <div class="px-md-5">
+            {% for item in messages_with_status %}
+                {% with msg=item.message status=item.status %}
+                <div class="message-card">
+                    <div class="fw-bold text-secondary">{{ msg.sent_at|date:"Y-m-d H:i" }}</div>
+
+                    {% if msg.project %}
+                    <small class="text-muted">Project: {{ msg.project.name }}</small>
+                    <small class="status-text">
+                        Status:
+                        {% if status == "Completed" %}
+                            <span class="text-success">{{ status }}</span>
+                        {% elif status == "Canceled" %}
+                            <span class="text-danger">{{ status }}</span>
+                        {% elif status == "In progress" %}
+                            <span class="text-primary">{{ status }}</span>
+                        {% else %}
+                            <span class="text-warning">{{ status }}</span>
+                        {% endif %}
+                    </small>
+                    <a href="{% url 'update_status' msg.project.id %}" class="btn btn-sm btn-outline-success mt-2">Update Status</a>
+                    {% endif %}
+
+                    <p class="mb-0 mt-3">{{ msg.content }}</p>
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">No messages found.</div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="back-btn">
+        <a href="/workerhome/" class="btn btn-outline-secondary">← Back to Worker Home</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

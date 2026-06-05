@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}User Feedback{% endblock %}
+
+{% block userlist_active %}active{% endblock %}
+
+{% block content %}
+<style>
+  .star {
+    color: #FFD700;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  }
+
+  .star-outline {
+    color: #E5E7EB;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+
+  .feedback-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e0e4e7;
+    font-size: 0.95rem;
+  }
+
+  .feedback-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+</style>
+
+<!-- Full screen container with gradient background -->
+<div class="gradient-bg min-h-screen w-full pt-4 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-4xl mx-auto">
+    <!-- Heading Section -->
+    <div class="text-center mb-12">
+  <h1 class="text-6xl font-extrabold text-[#101b49] mt-28 mb-3">
+    User Feedback
+  </h1>
+  <div class="w-24 h-1 bg-[#77ba1c] mx-auto mb-3"></div>
+  <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+    Discover what our users think about their experience
+  </p>
+</div>
+
+
+
+
+
+    {% if feedbacks %}
+    <div class="space-y-5">
+      {% for feedback in feedbacks %}
+      <div class="feedback-card bg-white rounded-lg p-5 shadow-sm">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-800 mb-1">{{ feedback.name }}</h2>
+            <p class="text-xs text-gray-500">{{ feedback.created_at|date:"F j, Y, g:i A" }}</p>
+          </div>
+          <div class="flex space-x-1 ml-4">
+            {% for i in "12345"|make_list %}
+              {% if forloop.counter <= feedback.rating %}
+                <span class="star text-lg">★</span>
+              {% else %}
+                <span class="star-outline text-lg">★</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="border-l-4 border-[#77ba1c] pl-4 py-2 bg-gray-50 rounded">
+          <p class="text-gray-700 text-sm leading-relaxed">{{ feedback.message }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center bg-white rounded-lg p-10 shadow-sm">
+      <div class="text-gray-400 text-6xl mb-4">💭</div>
+      <p class="text-gray-600 text-lg">No feedback submitted yet.</p>
+      <p class="text-gray-500 text-sm mt-2">Feedback will appear here once users start sharing their thoughts.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
